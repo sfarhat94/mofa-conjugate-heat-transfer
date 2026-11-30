@@ -1,0 +1,11 @@
+outputs/
+figures/
+*.npz
+*.npy
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+.env
