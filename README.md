@@ -23,13 +23,13 @@ The default settings correspond to the reference experiment of the manuscript: a
 | --- | --- |
 | `MoFA_CHT.ipynb` | Configuration, execution and inline visualization |
 | `FORMULATION.md` | Governing equations, scaling, closures and discretization |
-| `mofa/geometry.py` | Grain packing and protected flow corridor |
+| `mofa/geometry.py` | Grain packing |
 | `mofa/flow.py` | Rasterization, Stokes solver and flow diagnostics |
-| `mofa/thermal.py` | Shared thermal operator, scaling, state maps and reduced integration |
-| `mofa/upscaling.py` | Offline closure solver, reduced equations and temperature reconstruction |
+| `mofa/thermal.py` | Shared thermal operator, scaling, state maps and upscaled integration |
+| `mofa/upscaling.py` | Offline closure solver, upscaled equations and temperature reconstruction |
 | `mofa/dns.py` | Full-grid pore-scale thermal simulation |
 | `mofa/validation.py` | Matched-result audits, modeling errors and computational costs |
-| `mofa/visualization.py` | Scientific figures |
+| `mofa/visualization.py` | Figures |
 | `mofa/paths.py`, `mofa/io.py` | Output paths and data consistency |
 
 ## Using the Python implementation
@@ -59,9 +59,6 @@ from dataclasses import replace
 new_cfg = replace(cfg, fluid_inlet_scale=0.75)
 solution = solve_mofa(closures, new_cfg)
 ```
-
-The result in the selected directory is replaced by the new run; run the matching DNS again before evaluating errors. Use separate output directories to retain independent configurations. Applicability and numerical-conditioning checks remain active.
-
 ## Outputs
 
-The selected output directory contains the geometry, flow, MoFA and optional DNS results as compressed NumPy archives. Static figures are saved in its `figures/` subdirectory. The notebook displays geometry and velocity, representative closure fields, inlet history, pore-scale and regional temperatures, phase-average profiles, and, when DNS is enabled, the matched comparison, LTNE and error histories.
+The selected output directory contains the geometry, flow, MoFA and optional DNS results as compressed NumPy archives. Figures are saved in its `figures/` subdirectory. The notebook displays geometry and velocity, representative closure fields, inlet history, pore-scale and regional temperatures, phase-average profiles, and, when DNS is enabled, the matched comparison, LTNE and error.
